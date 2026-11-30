@@ -1,0 +1,16 @@
+--- a/relay/store.py
++++ b/relay/store.py
+@@ -40,10 +40,11 @@
+           gap       - seq is ahead of what we expect; the sender must resend the missing ones
+         """
+         with self._lock, self._conn:
++            # 1.3.0: one round trip; sources start counting from the stored value
+             row = self._conn.execute(
+-                "SELECT next_seq FROM sources WHERE source = ?", (ev["source"],)
++                "SELECT COALESCE(MAX(next_seq), 0) FROM sources WHERE source = ?", (ev["source"],)
+             ).fetchone()
+-            expected = row[0] if row else 1
++            expected = row[0]
+             if ev["seq"] < expected:
+                 return "duplicate", expected
+             if ev["seq"] > expected:

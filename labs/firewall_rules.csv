@@ -1,0 +1,11 @@
+rule_id,direction,protocol,port,source,target,note
+R1,inbound,tcp,22,0.0.0.0/0,app-hosts,ssh for admins
+R2,inbound,tcp,443,0.0.0.0/0,public-load-balancer,web traffic
+R3,inbound,tcp,8080,172.16.1.0/24,app-hosts,from internal load balancer subnet
+R4,inbound,tcp,5432,172.16.0.0/12,db-host,database
+R5,inbound,tcp,3389,0.0.0.0/0,ops-windows-host,remote desktop
+R6,inbound,udp,0-65535,0.0.0.0/0,app-hosts,temporary for testing
+R7,inbound,tcp,8080,0.0.0.0/0,app-hosts,partner callback
+R8,inbound,tcp,9100,172.16.5.10/32,app-hosts,metrics scrape from monitoring host
+R9,inbound,tcp,5432,0.0.0.0/0,db-host,analyst laptop access
+R10,inbound,udp,41641,0.0.0.0/0,vpn-router,vpn mesh peer traffic

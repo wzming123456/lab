@@ -1,0 +1,18 @@
+# One file per change: changes/CHG-YYYYMMDD-xxxx.yaml
+# YYYYMMDD is the UTC date it was opened; xxxx is 4 lowercase hex digits.
+id: CHG-20260302-a3f1
+opened_at: 2026-03-02T01:40:00Z
+summary: Roll relay back from 1.3.0 to 1.2.0
+system: relay
+hosts:
+  - lab-host-1
+window: "minute 10-20 of the hour, UTC"
+risk: "new sources rejected until rollback finishes"
+rollback: "start relay 1.2.0 image (tagged relay:1.2.0-rollback)"
+verify:
+  - "GET /healthz returns 200 and version 1.2.0"
+  - "events from a new source return 200 accepted"
+approver: ""
+status: open        # open | done | cancelled
+pr: ""
+commands: []        # every command actually run, appended as it runs

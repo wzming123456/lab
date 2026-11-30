@@ -1,0 +1,12 @@
+{
+  "clients": [
+    {
+      "name": "demo-client",
+      "sha256": "3692f07e56749c83109af3e3554685aae06a6c9b3c655c1f5fddd371621423e2"
+    },
+    {
+      "name": "report-bot",
+      "sha256": "15900c1f3b18ddce27582e788e42120c115e00d7d6d4742c3572c1f202a78adb"
+    }
+  ]
+}

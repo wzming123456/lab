@@ -1,0 +1,6 @@
+# A new dock comes online after the 1.3.0 release.
+{"event_id": "e-0001", "source": "dock-east", "seq": 1, "sku": "A100", "delta": 6, "ts": "2026-03-03T02:11:00Z"}
+{"event_id": "e-0002", "source": "dock-east", "seq": 2, "sku": "B200", "delta": 4, "ts": "2026-03-03T02:12:00Z"}
+{"event_id": "e-0003", "source": "dock-east", "seq": 3, "sku": "C300", "delta": -2, "ts": "2026-03-03T02:13:00Z"}
+{"event_id": "e-0004", "source": "dock-east", "seq": 4, "sku": "A100", "delta": 3, "ts": "2026-03-03T02:14:00Z"}
+{"event_id": "e-0005", "source": "dock-east", "seq": 5, "sku": "D400", "delta": 7, "ts": "2026-03-03T02:15:00Z"}

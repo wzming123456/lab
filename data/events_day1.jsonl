@@ -1,0 +1,25 @@
+# Raw feed as received on 2026-03-02 (UTC). Includes resends, a gap and two invalid lines.
+{"event_id": "n-0001", "source": "dock-north", "seq": 1, "sku": "B200", "delta": 5, "ts": "2026-03-02T01:03:00Z"}
+{"event_id": "n-0002", "source": "dock-north", "seq": 2, "sku": "C300", "delta": 5, "ts": "2026-03-02T01:06:00Z"}
+{"event_id": "n-0003", "source": "dock-north", "seq": 3, "sku": "D400", "delta": -5, "ts": "2026-03-02T01:09:00Z"}
+{"event_id": "n-0004", "source": "dock-north", "seq": 4, "sku": "A100", "delta": 20, "ts": "2026-03-02T01:12:00Z"}
+{"event_id": "n-0005", "source": "dock-north", "seq": 5, "sku": "B200", "delta": 8, "ts": "2026-03-02T01:15:00Z"}
+{"event_id": "n-0006", "source": "dock-north", "seq": 6, "sku": "C300", "delta": 5, "ts": "2026-03-02T01:18:00Z"}
+{"event_id": "n-0007", "source": "dock-north", "seq": 7, "sku": "D400", "delta": -3, "ts": "2026-03-02T01:21:00Z"}
+{"event_id": "n-0004", "source": "dock-north", "seq": 4, "sku": "A100", "delta": 20, "ts": "2026-03-02T01:12:00Z"}
+{"event_id": "n-0009", "source": "dock-north", "seq": 9, "sku": "B200", "delta": 10, "ts": "2026-03-02T01:27:00Z"}
+{"event_id": "n-0008", "source": "dock-north", "seq": 8, "sku": "A100", "delta": 5, "ts": "2026-03-02T01:24:00Z"}
+{"event_id": "n-0009", "source": "dock-north", "seq": 9, "sku": "B200", "delta": 10, "ts": "2026-03-02T01:27:00Z"}
+{"event_id": "n-0010", "source": "dock-north", "seq": 10, "sku": "C300", "delta": 5, "ts": "2026-03-02T01:30:00Z"}
+{"event_id": "n-0011", "source": "dock-north", "seq": 11, "sku": "D400", "delta": -5, "ts": "2026-03-02T01:33:00Z"}
+{"event_id": "n-0012", "source": "dock-north", "seq": 12, "sku": "A100", "delta": -3, "ts": "2026-03-02T01:36:00Z"}
+{"event_id": "s-0001", "source": "dock-south", "seq": 1, "sku": "C300", "delta": 5, "ts": "2026-03-02T01:04:00Z"}
+{"event_id": "s-0002", "source": "dock-south", "seq": 2, "sku": "D400", "delta": -5, "ts": "2026-03-02T01:07:00Z"}
+{"event_id": "s-0003", "source": "dock-south", "seq": 3, "sku": "A100", "delta": -3, "ts": "2026-03-02T01:10:00Z"}
+{"event_id": "s-0004", "source": "dock-south", "seq": 4, "sku": "B200", "delta": 20, "ts": "2026-03-02T01:13:00Z"}
+{"event_id": "s-0005", "source": "dock-south", "seq": 5, "sku": "C300", "delta": 10, "ts": "2026-03-02T01:16:00Z"}
+{"event_id": "s-0007", "source": "dock-south", "seq": 7, "sku": "A100", "delta": 10, "ts": "2026-03-02T01:22:00Z"}
+{"event_id": "s-0008", "source": "dock-south", "seq": 8, "sku": "B200", "delta": 8, "ts": "2026-03-02T01:25:00Z"}
+{"event_id": "n-0012", "source": "dock-north", "seq": 13, "sku": "A100", "delta": -3, "ts": "2026-03-02T01:36:00Z"}
+{"event_id": "n-0014", "source": "dock-north", "seq": 14, "sku": "A100", "delta": -3, "ts": "2026-03-02 01:50:00"}
+{"event_id": "n-0014b", "source": "dock-north", "seq": 14, "sku": "A100", "delta": "5", "ts": "2026-03-02T01:36:00Z"}

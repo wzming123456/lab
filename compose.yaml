@@ -1,0 +1,22 @@
+# Workshop 3-4: read this file and answer the questions in the handbook.
+# Optional: run it with `docker compose up -d` if Docker is installed.
+services:
+  relay:
+    image: relay:1.2.0
+    build: .
+    environment:
+      RELAY_VERSION: "1.2.0"
+    ports:
+      - "127.0.0.1:8080:8080"        # only reachable from this machine
+    volumes:
+      - relay-data:/data             # the database lives in a named volume, not in the image
+      - ./data/keys.json:/config/keys.json:ro
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"              # cap container logs so they cannot fill the disk
+        max-file: "3"
+
+volumes:
+  relay-data:
