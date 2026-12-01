@@ -19,18 +19,9 @@ TIMEOUT = 5
 RETRIES = 3
 
 
-def post(event: dict, key: str, dry_run: bool = False) -> tuple[int, dict]:
+def post(event: dict, key: str) -> tuple[int, dict]:
     data = json.dumps(event).encode("utf-8")
     headers = {"Content-Type": "application/json", "X-Api-Key": key}
-    
-    # 如果是 dry-run 模式，只打印信息并返回，绝不发起请求
-    if dry_run:
-        safe_headers = headers.copy()
-        safe_headers["X-Api-Key"] = "***"  # 脱敏，防止密钥泄露
-        print(f"[DRY-RUN] POST {URL}/events")
-        print(f"[DRY-RUN] Headers: {safe_headers}")
-        print(f"[DRY-RUN] Body: {json.dumps(event)}")
-        return 200, {"status": "dry-run success"}
 
     req = urllib.request.Request(
         URL + "/events", data=data, method="POST", headers=headers
@@ -60,8 +51,8 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Print events without sending requests")
     args = parser.parse_args()
 
-    key = os.environ.get("RELAY_API_KEY")
-    if not key:
+    key = os.environ.get("RELAY_API_KEY", "")
+    if not args.dry_run and not key:
         sys.exit("set RELAY_API_KEY first")
 
     with open(args.file, encoding="utf-8") as f:
@@ -70,9 +61,11 @@ def main() -> None:
             if not line or line.startswith("#"):
                 continue
             ev = json.loads(line)
-            
-            # 将 dry_run 标志传给 post 函数
-            code, body = post(ev, key, dry_run=args.dry_run)
+            if args.dry_run:
+                print(f"[dry-run] {json.dumps(ev)}")
+                continue
+
+            code, body = post(ev, key)
             print(f"{ev.get('source')} seq={ev.get('seq')} id={ev.get('event_id')} -> {code} {json.dumps(body)}")
 
 

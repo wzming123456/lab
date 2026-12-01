@@ -10,16 +10,13 @@
 ## 3. AI 参与情况说明
 - **AI 起草部分**：核心 `argparse` 参数解析、`--dry-run` 拦截逻辑、Header 脱敏代码均由 AI 生成。
 - **人工检查与优化**：
-  - 修复了 AI 代码中未考虑 Python 3.8 兼容性的类型注解报错。
-  - 纠正了 AI 原版在 dry-run 模式下依然强制要求环境变量 `RELAY_API_KEY` 的缺陷。
-  - 纠正了 AI 原版在 dry-run 模式下返回 `200` 成功状态码的误导性逻辑（现改为返回 `0`）。
+  - 将试运行改为每条事件输出一行 `[dry-run] {...}`，与演示格式一致。
+  - 试运行无需配置 `RELAY_API_KEY`，也不会调用发送函数。正式发送仍要求配置密钥。
 
-## 4. 测试命令和结果
-**测试命令**（不需要配置 RELAY_API_KEY）：
-`python tools/send_events.py data/events_day1.jsonl --dry-run`
+## 4. 测试命令和预期结果
+`python tools/send_events.py --dry-run data/events_day1.jsonl`
 
-**测试结果**：
-正常打印每条事件的 Body 及脱敏后的 Headers（X-Api-Key 显示为 `***`），无网络请求，无连接报错，输出结尾状态码为 `0 {"status": "dry-run simulated (no request sent)"}`。
+预期每条有效事件输出一行 `[dry-run] {...}`，保持输入顺序，不发起 HTTP 请求。
 
 ## 5. 回滚方法
 如果在主分支合并后发现异常，可执行：
