@@ -2,9 +2,11 @@
 
     export RELAY_API_KEY=...            # the raw key comes from the environment, never argv
     python tools/send_events.py data/events_day1.jsonl
+    python tools/send_events.py data/events_day1.jsonl --dry-run  # 试运行，不发请求
 
 Retries connection errors and 5xx with backoff. 4xx is not retried: the request itself is wrong.
 """
+import argparse
 import json
 import os
 import sys
@@ -19,9 +21,10 @@ RETRIES = 3
 
 def post(event: dict, key: str) -> tuple[int, dict]:
     data = json.dumps(event).encode("utf-8")
+    headers = {"Content-Type": "application/json", "X-Api-Key": key}
+
     req = urllib.request.Request(
-        URL + "/events", data=data, method="POST",
-        headers={"Content-Type": "application/json", "X-Api-Key": key},
+        URL + "/events", data=data, method="POST", headers=headers
     )
     delay = 0.5
     for attempt in range(1, RETRIES + 1):
@@ -43,17 +46,25 @@ def post(event: dict, key: str) -> tuple[int, dict]:
 
 
 def main() -> None:
-    key = os.environ.get("RELAY_API_KEY")
-    if not key:
+    parser = argparse.ArgumentParser(description="Send events from a JSONL file to relay.")
+    parser.add_argument("file", help="Path to the JSONL file")
+    parser.add_argument("--dry-run", action="store_true", help="Print events without sending requests")
+    args = parser.parse_args()
+
+    key = os.environ.get("RELAY_API_KEY", "")
+    if not args.dry_run and not key:
         sys.exit("set RELAY_API_KEY first")
-    if len(sys.argv) != 2:
-        sys.exit("usage: python tools/send_events.py <events.jsonl>")
-    with open(sys.argv[1], encoding="utf-8") as f:
+
+    with open(args.file, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
             ev = json.loads(line)
+            if args.dry_run:
+                print(f"[dry-run] {json.dumps(ev)}")
+                continue
+
             code, body = post(ev, key)
             print(f"{ev.get('source')} seq={ev.get('seq')} id={ev.get('event_id')} -> {code} {json.dumps(body)}")
 
